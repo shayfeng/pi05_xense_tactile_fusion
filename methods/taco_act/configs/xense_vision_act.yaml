@@ -1,0 +1,148 @@
+project:
+  name: paper1_xense_vision_act
+  robot: paper1_piper
+  dataset_id: my_xense_dataset_av1_v3_filtered
+  adapter_schema: paper1_taco_cache_v1
+  upstream_commit: 3aea2c1f7f32532f3da5af84b4016faf3f6e476b
+  reproduction_scope: vision_only_act_training_with_xense_dataset
+
+paths:
+  cache_dir: ../artifacts/xense_vision_act/cache
+  runs_dir: ../artifacts/xense_vision_act/runs
+
+dataset:
+  root: null
+  state_key: observation.state
+  action_key: action
+  state_indices: [0, 1, 2, 3, 4, 5, 6]
+  action_indices: [0, 1, 2, 3, 4, 5, 6]
+  state_units: [rad, rad, rad, rad, rad, rad, mm]
+  action_units: [rad, rad, rad, rad, rad, rad, mm]
+  action_semantics: absolute_joint_position_command
+  action_source: post_mapping_post_limit_post_arbiter_robot_command
+  recording_order: observe_t_then_issue_command_t
+  coordinate_frame: paper1_robot_native_joint_space
+  action_offset_steps: 0
+  streams:
+    cam0: observation.images.wrist
+    cam1: observation.images.front
+    tac0: observation.images.tactile_left
+    tac1: observation.images.tactile_right
+  task_filter: null
+  forbidden_tasks: [demo]
+  require_single_task: true
+  required_episode_metadata: [split_group_id]
+  min_episode_frames: 64
+  contract_filename: policy_action_contract.json
+  contract_schema_version: 1
+  allow_schema_only: false
+  sample_debug_mode: true
+  required_provenance_fields: [robot, recorder_commit, action_adapter, calibration_id]
+  timestamps:
+    acquisition_keys:
+      state: observation.state.timestamp
+      action: action.timestamp
+      cam0: observation.images.wrist.timestamp
+      cam1: observation.images.front.timestamp
+      tac0: observation.images.tactile_left.timestamp
+      tac1: observation.images.tactile_right.timestamp
+    lerobot_timestamp_source: nominal_frame_index_over_fps
+    acquisition_timestamp_unit: seconds
+    max_acquisition_skew_s: 0.050
+    synthetic_detection_tolerance_s: 5.0e-6
+    require_observe_before_action: true
+  identity_tolerance: 1.0e-7
+  max_state_action_identity_fraction: 0.98
+  min_action_std: 1.0e-5
+  fixed_action_dimensions: [3]
+  stream_overrides:
+    tac0:
+      video_path: xense/lossless/chunk-{episode_chunk:03d}/observation.images.tactile_left/episode_{episode_index:06d}.mkv
+      codec: ffv1
+      pixel_format: bgr0
+    tac1:
+      video_path: xense/lossless/chunk-{episode_chunk:03d}/observation.images.tactile_right/episode_{episode_index:06d}.mkv
+      codec: ffv1
+      pixel_format: bgr0
+  video_quality:
+    enabled: true
+    frame_stride: 1
+    black_mean_threshold: 2.0
+    black_std_threshold: 2.0
+    max_black_frame_fraction: 0.0
+    frozen_difference_threshold: 0.0
+    max_frozen_frame_fraction: 0.10
+    max_frozen_run_frames: 4
+  split:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+    seed: 42
+    group_key: split_group_id
+  cache:
+    image_size: [240, 320]
+    image_storage: jpeg
+    jpeg_quality: 95
+    compression: gzip
+    compression_level: 1
+    overwrite: false
+    verify_source_on_load: true
+    stream_settings:
+      tac0: &xense_tactile_cache
+        image_size: [320, 183]
+        image_storage: png
+        resize_mode: letterbox
+      tac1: *xense_tactile_cache
+  statistics:
+    std_floor: 1.0e-4
+
+model:
+  backbone: resnet18
+  image_size: [224, 308]
+  visual_image_size: [224, 308]
+  tactile_image_size: [308, 176]
+  imagenet_visual_init: true
+  imagenet_tactile_init: false
+  group_norm_features_per_group: 16
+  hidden_dim: 512
+  nheads: 8
+  dim_feedforward: 3200
+  action_encoder_layers: 4
+  observation_encoder_layers: 4
+  decoder_layers: 7
+  dropout: 0.1
+  latent_dim: 32
+  chunk_size: 64
+  kl_weight: 10.0
+
+training:
+  seed: 42
+  steps: 100000
+  batch_size: 8
+  num_workers: 4
+  gradient_accumulation_steps: 1
+  learning_rate: 1.0e-4
+  backbone_learning_rate: 1.0e-5
+  tactile_backbone_learning_rate: 1.0e-5
+  weight_decay: 1.0e-4
+  loss: l1
+  gradient_clip_norm: 1.0
+  validation_interval_steps: 1000
+  save_interval_steps: 5000
+  output_names:
+    B0: B0_xense_vision_act
+    B1: B1_xense_visuotactile_unused
+  augmentation:
+    enabled: true
+    crop_scale: 0.95
+    rotation_degrees: 5.0
+    color_jitter: 0.3
+    tactile:
+      enabled: false
+      crop_scale: 1.0
+      rotation_degrees: 0.0
+      color_jitter: 0.0
+
+runtime:
+  device: auto
+  amp: true

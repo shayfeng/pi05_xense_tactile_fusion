@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "sdk_version": "2.1.2",
+  "serials": {
+    "tactile_left": "OG000692",
+    "tactile_right": "OG000691"
+  },
+  "rectify_shapes": {
+    "tactile_left": [
+      700,
+      400,
+      3
+    ],
+    "tactile_right": [
+      700,
+      400,
+      3
+    ]
+  },
+  "timestamp_feature": "observation.tactile_sdk_timestamp",
+  "timestamp_order": [
+    "tactile_left",
+    "tactile_right"
+  ],
+  "acquisition_timestamp_features": {
+    "state": "observation.state.timestamp",
+    "action": "action.timestamp",
+    "cam0": "observation.images.wrist.timestamp",
+    "cam1": "observation.images.front.timestamp",
+    "tac0": "observation.images.tactile_left.timestamp",
+    "tac1": "observation.images.tactile_right.timestamp"
+  },
+  "maximum_acquisition_skew_seconds": 0.05,
+  "recording_order": "observe_t_then_issue_command_t",
+  "policy_action_contract_schema_version": 1,
+  "runtime_sha256": {
+    "OG000692": "1e5032763914a520b54add8c6e897fee90c5a90c5e0038cd45c232c5f47beee0",
+    "OG000691": "50e88e8c277a4ec3f6a45d958fc8172cbabbeca4400e30b2a0378a708d74026b"
+  },
+  "created_unix": 1786786102.069536
+}

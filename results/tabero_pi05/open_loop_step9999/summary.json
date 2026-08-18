@@ -1,0 +1,111 @@
+{
+  "mode": "offline_open_loop_observation_replay",
+  "evaluation_scope": "training_set_sanity_check_no_held_out_split",
+  "checkpoint": "/media/shay/LENOVO_USB_HDD/policy/openpi/checkpoints/pi05_tabero_xense_lora/xense_cup_lora_v1/9999",
+  "dataset": "/home/shay/Tabero/benchmarks/datasets/piper_xense_cup_pi05",
+  "training_view_episode": 29,
+  "source_episode": 32,
+  "task": "pick up the cup",
+  "start_frame": 0,
+  "stride": 1,
+  "frames": 300,
+  "first_action_metrics": {
+    "mae_native_units": {
+      "q1": 0.004756521677287916,
+      "q2": 0.00490046849862362,
+      "q3": 0.004903652329618732,
+      "q4": 0.00013530870242220772,
+      "q5": 0.006512404968962073,
+      "q6": 0.00502044567404179,
+      "gripper": 1.6217268594106038
+    },
+    "rmse_native_units": {
+      "q1": 0.006254213812409639,
+      "q2": 0.006531746522890272,
+      "q3": 0.007170052658356714,
+      "q4": 0.00018198180585016771,
+      "q5": 0.011277296386171231,
+      "q6": 0.009952387434437044,
+      "gripper": 2.6296372354176003
+    },
+    "mae_plot_units": {
+      "q1": 0.27252861727108496,
+      "q2": 0.28077616260794447,
+      "q3": 0.28095858268664736,
+      "q4": 0.007752617580184081,
+      "q5": 0.3731333192015527,
+      "q6": 0.2876503483973064,
+      "gripper": 1.6217268594106038
+    },
+    "rmse_plot_units": {
+      "q1": 0.3583400556234967,
+      "q2": 0.37424150861086314,
+      "q3": 0.41081375621039606,
+      "q4": 0.010426789423383764,
+      "q5": 0.6461414872457469,
+      "q6": 0.5702297960722759,
+      "gripper": 2.6296372354176003
+    },
+    "plot_units": {
+      "q1": "deg",
+      "q2": "deg",
+      "q3": "deg",
+      "q4": "deg",
+      "q5": "deg",
+      "q6": "deg",
+      "gripper": "mm"
+    }
+  },
+  "valid_action_chunk_metrics": {
+    "mae_native_units": {
+      "q1": 0.007705179386835273,
+      "q2": 0.009782225038476705,
+      "q3": 0.009224214915651828,
+      "q4": 0.0001316626187933778,
+      "q5": 0.010943656351727744,
+      "q6": 0.005444805075041946,
+      "gripper": 2.01207448387146
+    },
+    "rmse_native_units": {
+      "q1": 0.011824585859626343,
+      "q2": 0.015919103734947197,
+      "q3": 0.01733778979664897,
+      "q4": 0.000178130711294664,
+      "q5": 0.023208243325985093,
+      "q6": 0.014230888511145892,
+      "gripper": 3.3563268822934305
+    },
+    "mae_plot_units": {
+      "q1": 0.4414742592568607,
+      "q2": 0.5604802089519145,
+      "q3": 0.5285085839884724,
+      "q4": 0.007543712376500384,
+      "q5": 0.6270253213955357,
+      "q6": 0.311964351071315,
+      "gripper": 2.01207448387146
+    },
+    "rmse_plot_units": {
+      "q1": 0.677498864246662,
+      "q2": 0.9120974576434199,
+      "q3": 0.9933821814329676,
+      "q4": 0.01020613795884759,
+      "q5": 1.3297343924916063,
+      "q6": 0.8153698504098714,
+      "gripper": 3.3563268822934305
+    },
+    "plot_units": {
+      "q1": "deg",
+      "q2": "deg",
+      "q3": "deg",
+      "q4": "deg",
+      "q5": "deg",
+      "q6": "deg",
+      "gripper": "mm"
+    }
+  },
+  "mean_model_inference_latency_ms": 44.618391813310154,
+  "p95_model_inference_latency_ms": 11.198608400354715,
+  "csv": "/media/shay/LENOVO_USB_HDD/policy/openpi/open_loop/xense_cup_lora_v1_step9999/first_action_predictions.csv",
+  "gt_vs_pred_plot": "/media/shay/LENOVO_USB_HDD/policy/openpi/open_loop/xense_cup_lora_v1_step9999/first_action_gt_vs_pred.png",
+  "absolute_error_plot": "/media/shay/LENOVO_USB_HDD/policy/openpi/open_loop/xense_cup_lora_v1_step9999/first_action_abs_error.png"
+}

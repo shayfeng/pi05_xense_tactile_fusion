@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Large or generated experiment artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.orbax-checkpoint-tmp-*
+/checkpoints/
+/datasets/
+/data/
+/videos/
+/wandb/
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store

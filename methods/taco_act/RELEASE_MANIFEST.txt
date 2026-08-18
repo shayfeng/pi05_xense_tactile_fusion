@@ -1,0 +1,13 @@
+TacO reproduction release
+
+Included:
+- B0_xense_vision_act_best.pt
+- B1_xense_daimon_act_best.pt
+- TacO source, configs, training scripts, Piper rollout scripts
+- Xense pair wrapper and rollout CSV logger
+- Piper SDK 0.6.1 source and python-can 4.6.1 source/licenses under vendor/
+
+Excluded:
+- Original dataset and generated HDF5 cache
+- Vendor Xense SDK runtime
+- Host-specific CAN/camera configuration and Python virtual environment

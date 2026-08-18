@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "state_key": "observation.state",
+  "action_key": "action",
+  "action_dimension": 7,
+  "action_semantics": "absolute_joint_position_command",
+  "action_source": "post_mapping_post_limit_post_arbiter_robot_command",
+  "recording_order": "observe_t_then_issue_command_t",
+  "action_offset_steps": 0,
+  "state_units": [
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "mm"
+  ],
+  "action_units": [
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "mm"
+  ],
+  "coordinate_frame": "paper1_robot_native_joint_space",
+  "recorder_fallback_allowed": false,
+  "schema_only": false,
+  "timestamp_contract": {
+    "lerobot_timestamp_source": "nominal_frame_index_over_fps",
+    "acquisition_timestamp_unit": "seconds",
+    "acquisition_timestamp_columns": {
+      "state": "observation.state.timestamp",
+      "action": "action.timestamp",
+      "cam0": "observation.images.wrist.timestamp",
+      "cam1": "observation.images.front.timestamp",
+      "tac0": "observation.images.tactile_left.timestamp",
+      "tac1": "observation.images.tactile_right.timestamp"
+    },
+    "maximum_cross_modal_skew_seconds": 0.05,
+    "acquisition_timestamps_are_measured": true,
+    "clock_domain": "linux_clock_monotonic_same_host"
+  },
+  "provenance": {
+    "robot": "piper_lab_02",
+    "recorder_commit": "f3b6aaa975567d56b88b9cd48fe68ffa868f898e",
+    "action_adapter": "so101_to_piper_post_mapping_limit_command_v1",
+    "calibration_id": "so101_piper_map_20260805"
+  }
+}
